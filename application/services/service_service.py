@@ -31,8 +31,8 @@ class ServiceService:
 
         return current_svc
 
-    async def get_all_services(self) -> List[ServiceModel]:
-        return await self.service_repo.get_all()
+    async def get_all_services(self, language_code: str | None = None) -> List[ServiceModel]:
+        return await self.service_repo.get_all(language_code=language_code)
 
     async def create_service(self, service: ServiceModel) -> ServiceModel:
         return await self.service_repo.create_service(service)

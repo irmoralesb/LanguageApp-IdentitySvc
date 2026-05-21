@@ -30,7 +30,10 @@ class ServiceRepository(ServiceRepositoryInterface):
             description=db_service.description,
             url=db_service.url,
             port=db_service.port,
-            is_active=db_service.is_active
+            is_active=db_service.is_active,
+            language_code=db_service.language_code,
+            module_key=db_service.module_key,
+            display_order=db_service.display_order,
         )
 
     def _to_datamodel(self, service_model: ServiceModel) -> ServiceDataModel:
@@ -39,7 +42,10 @@ class ServiceRepository(ServiceRepositoryInterface):
             description=service_model.description,
             is_active=service_model.is_active,
             url=service_model.url,
-            port=service_model.port
+            port=service_model.port,
+            language_code=service_model.language_code,
+            module_key=service_model.module_key,
+            display_order=service_model.display_order,
         )
 
     def _copy_data_to_datamodel(self,  service_model: ServiceModel, service_datamodel: ServiceDataModel) -> None:
@@ -48,10 +54,22 @@ class ServiceRepository(ServiceRepositoryInterface):
         service_datamodel.url = service_model.url
         service_datamodel.is_active = service_model.is_active
         service_datamodel.port = service_model.port
+        service_datamodel.language_code = service_model.language_code
+        service_datamodel.module_key = service_model.module_key
+        service_datamodel.display_order = service_model.display_order
 
-    async def get_all(self) -> List[ServiceModel]:
+    async def get_all(self, language_code: str | None = None) -> List[ServiceModel]:
         try:
             get_all_services_stmt = select(ServiceDataModel)
+            if language_code is not None:
+                get_all_services_stmt = get_all_services_stmt.where(
+                    ServiceDataModel.language_code == language_code
+                )
+            get_all_services_stmt = get_all_services_stmt.order_by(
+                ServiceDataModel.language_code,
+                ServiceDataModel.display_order,
+                ServiceDataModel.name,
+            )
             result = await self.db.execute(get_all_services_stmt)
             services_datamodel = result.scalars().all()
             return [self._to_domain(svc) for svc in services_datamodel]
