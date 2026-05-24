@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from application.routers.dependency_utils import (
     ServiceSvcDep,
@@ -30,9 +30,12 @@ router = APIRouter(
         Depends(require_permission("service", "read")),
     ],
 )
-async def get_services(service_svc: ServiceSvcDep) -> list[ServiceResponse]:
+async def get_services(
+    service_svc: ServiceSvcDep,
+    language_code: str | None = Query(default=None, max_length=10),
+) -> list[ServiceResponse]:
     try:
-        services = await service_svc.get_all_services()
+        services = await service_svc.get_all_services(language_code=language_code)
         return [ServiceResponse.from_model(service) for service in services]
     except Exception:
         logger.exception(f"Unexpected error fetching services")

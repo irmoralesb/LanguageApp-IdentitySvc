@@ -7,7 +7,7 @@ class ServiceRepositoryInterface(ABC):
     """Abstract base class defining the interface for service repository operations"""
 
     @abstractmethod
-    async def get_all(self) -> List[ServiceModel]:
+    async def get_all(self, language_code: str | None = None) -> List[ServiceModel]:
         pass
 
     @abstractmethod

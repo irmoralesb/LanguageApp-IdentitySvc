@@ -64,6 +64,15 @@ class ServiceDataModel(Base):
     port: Mapped[int | None] = mapped_column(
         Integer, nullable=True,
         comment="Network port for the service")
+    language_code: Mapped[str | None] = mapped_column(
+        String(10), nullable=True,
+        comment="ISO language code for module grouping (e.g. en, de)")
+    module_key: Mapped[str | None] = mapped_column(
+        String(50), nullable=True,
+        comment="Stable module identifier (e.g. phrasal-verbs, german-nouns)")
+    display_order: Mapped[int | None] = mapped_column(
+        Integer, nullable=True,
+        comment="Sort order within language group in admin/UI")
     created_at: Mapped[datetime.datetime] = mapped_column(
         DATETIME2(precision=6), server_default=func.sysutcdatetime(), nullable=False)
     updated_at: Mapped[datetime.datetime] = mapped_column(

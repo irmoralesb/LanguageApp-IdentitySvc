@@ -1,0 +1,2 @@
+-- Seed German nouns and verbs services (run after migration 20260519_0004 if needed manually)
+-- See alembic/versions/20260519_0004_language_metadata_and_german_services.py for stable GUIDs.
