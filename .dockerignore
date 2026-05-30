@@ -6,6 +6,7 @@
 # Version control and editor
 .git
 .gitignore
+.github
 .vscode
 .cursorignore
 .cursorindexingignore
@@ -35,7 +36,6 @@ __pypackages__
 # Tests and dev docs (not needed in production image)
 test_*.py
 TODO.md
-TEMPO_IMPLEMENTATION.md
 *.md
 !README.md
 *.log
